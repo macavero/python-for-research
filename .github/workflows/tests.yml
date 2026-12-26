@@ -1,0 +1,47 @@
+name: Workshop tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  # The starter functions are intentionally incomplete. Show independent lesson
+  # results instead of combining all expected failures into a single status.
+  smoke:
+    name: Setup and real data checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -e . --no-deps
+      - run: python -m pytest -m smoke -v
+  challenges:
+    name: ${{ matrix.lesson }}
+    needs: smoke
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lesson: "02 | Single-cell electrophysiology"
+            file: test_ephys.py
+          - lesson: "03 | Neuropixels"
+            file: test_neuropixels.py
+          - lesson: "04 | Fluorescence imaging"
+            file: test_imaging.py
+          - lesson: "05 | Transcriptomics"
+            file: test_transcriptomics.py
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -e . --no-deps
+      - run: python -m pytest tests/${{ matrix.file }} -v
