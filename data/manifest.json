@@ -1,0 +1,23 @@
+{
+  "original_sources": {
+    "cell_original.nwb": "https://api.brain-map.org/api/v2/well_known_file_download/491202878",
+    "units.csv": "https://visual-behavior-neuropixels-data.s3.us-west-2.amazonaws.com/visual-behavior-neuropixels/project_metadata/units.csv",
+    "genes.csv": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/metadata/Developing-Mouse-Vis-Cortex-10X/20260131/views/example_gene_expression.csv",
+    "fluorescence.jpg": "https://api.brain-map.org/api/v2/image_download/102146167?range=0,923,0,987,0,4095&downsample=4"
+  },
+  "original_sha256": {
+    "cell_original.nwb": "6e663e329261c4302748df0286edd6a3168ff3e20f2433f413e2ac6240d10ddb",
+    "units.csv": "819fbc6a1067e28d13edefe3eb3c1b4e8bbafcc7311918e2869c58426b2e3552",
+    "genes.csv": "0fc87433e9f6401ea2aeb492c8045023babc722184f11ccd0a1086766193ee8c",
+    "fluorescence.jpg": "97a24bb38831ab795dd302b49f518fcffac742084aa82c96a64bba4adec66492"
+  },
+  "derived_sha256": {
+    "fluorescence.jpg": "97a24bb38831ab795dd302b49f518fcffac742084aa82c96a64bba4adec66492",
+    "gene_expression.csv": "b6b59a8b492d2646a622acf22aa826186632bb9838f454417f10fd7444490459",
+    "neuropixels_units.csv": "4ffdc2cc9a35acd896e9a03370ec7b39abe35979232832b3fcd9483e7166cee0",
+    "single_cell.nwb": "276ea86e0da4e9489fce5cdf9f5365bb1dec8266f05cab45843b4a872129678b"
+  },
+  "neuropixels_session_id": 1044594870,
+  "transcriptomics_random_seed": 42,
+  "transcriptomics_cells": 3000
+}
